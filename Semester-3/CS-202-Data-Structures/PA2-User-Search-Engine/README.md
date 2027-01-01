@@ -7,11 +7,7 @@ Indexes users by ID and username with binary search trees and self-balancing AVL
 - Prefix search, fuzzy search by edit distance, and range queries on user IDs
 - Category tree for organising posts
 
-```bash
-make run
-```
-
-This opens the course test menu; enter the number of a suite.
+Scores on the course tests, which are not included:
 
 | Suite | Score |
 | --- | --- |

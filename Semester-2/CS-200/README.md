@@ -10,17 +10,14 @@
 
 `Labs/` holds labs 2 to 13. `C-Practice/` holds short exercises on strings, pointers, recursion and dynamic memory.
 
-## Running the tests
+## Compiling
+
+The assignments are written against course tests, which are not included, so most have no `main` function. To check that one compiles:
 
 ```bash
-cd Assignments/PA2 && mkdir -p bin && make && ./bin/test_keychain
-cd Assignments/PA3/tests && g++ -std=c++17 test1.cpp ../src/*.cpp -o test1 && ./test1
-cd Assignments/PA4/Test/TestClasses && g++ -std=c++17 Test_Combat.cpp -o test && ./test
-cd Assignments/PA5 && g++ -std=c++17 test_file.cpp champions_trophy.cpp -o test && ./test
+g++ -std=c++17 -c Assignments/PA3/src/*.cpp
 ```
-
-Run each line from this folder. The `run_*` targets in PA2 also need Valgrind.
 
 ## Known issue
 
-In PA3, `Shop::sellArmorTo` and `Pokemon::useMove` can reach the end of the function without returning a value. With a recent GCC, tests 4 and 5 crash because of this. The code is kept as submitted.
+In PA3, `Shop::sellArmorTo` and `Pokemon::useMove` can reach the end of the function without returning a value. With a recent GCC, course tests 4 and 5 crash because of this. The code is kept as submitted.

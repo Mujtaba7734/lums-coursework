@@ -12,8 +12,8 @@
 - Influence scores with PageRank
 - Recommendations with Jaccard similarity
 
-```bash
-mkdir -p bin && make
-```
+The code scores 200 / 200 on the course tests, which are not included. To check that it compiles:
 
-This builds and runs every course test.
+```bash
+g++ -std=c++17 -IPart2/include -c Part2/src/*.cpp
+```

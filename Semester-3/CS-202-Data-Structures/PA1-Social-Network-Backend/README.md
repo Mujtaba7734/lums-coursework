@@ -7,12 +7,10 @@ A C++ simulation of the backend of a social media platform.
 - Templated linked list, operation stack and ingestion queue
 - Memory pool that reuses storage for posts
 
-`include/` has the headers, `src/` the implementation and `tests/` the course tests.
+`include/` has the headers and `src/` the implementation. To check that it compiles:
 
 ```bash
-cd tests
-g++ -std=c++17 tests.cpp ../src/*.cpp -o tests
-./tests
+g++ -std=c++17 -c src/*.cpp
 ```
 
-`integration_tests.cpp`, `integration_tests_combined.cpp` and `performance_tests.cpp` build the same way. Add `-O2` for the performance tests, which are slow without it.
+All course tests pass. The course handouts and test files are not included.

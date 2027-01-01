@@ -29,7 +29,7 @@ Courses with their own repository have a folder here that links to it.
 
 The C and C++ work builds with GCC on Linux or WSL. Each course folder has its own commands. The notebooks need Python 3 with Jupyter, NumPy, pandas, Matplotlib, seaborn and scikit-learn; the neural network also needs PyTorch.
 
-Assignment handouts, starter code and test files belong to the course staff. They are included only so the solutions can be understood and run.
+Course handouts and staff test files are not included. Some header files are course starter code, kept so the solutions compile. Test scores in the READMEs come from running the course tests on this code.
 
 ## Academic integrity
 
