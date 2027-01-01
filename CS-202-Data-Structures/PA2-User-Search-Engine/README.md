@@ -16,7 +16,8 @@ This opens the course test menu; enter the number of a suite.
 | Suite | Score |
 | --- | --- |
 | BST | 190 / 190 |
+| AVL tree | 95 / 95 |
 | User search engine | 220 / 220 |
 | Category tree | 265 / 295 (some tests fail) |
 
-The AVL suite includes a timing test with 50,000 inserts, which is slow: it did not finish within 70 seconds under WSL.
+The AVL suite ends with a timing test of up to 50,000 inserts. The whole suite took about 7.5 minutes under WSL.
