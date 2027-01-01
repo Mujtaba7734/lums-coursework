@@ -19,6 +19,23 @@ My labs, assignments and projects from the BS Computer Science programme at LUMS
 - [Neural network](CS-331-Foundations-of-AI-ML/PA3-Neural-Network-from-Scratch): backpropagation in NumPy, then a PyTorch model on MNIST
 - [Connect4](CS-100/Connect4): a console version and an SFML version
 
+## Related repositories
+
+Some courses have their own repositories.
+
+| Course | Repository | Access |
+| --- | --- | --- |
+| Advanced Topics in Machine Learning | [Advanced-Topics-in-Machine-Learning](https://github.com/Mujtaba7734/Advanced-Topics-in-Machine-Learning) | Public |
+| CS 202: Data Structures, PA2 | [DS-PA-2](https://github.com/Mujtaba7734/DS-PA-2) (original repository) | Public |
+| Generative AI, PA1: byte pair encoding and word embeddings | [GenAI-PA1](https://github.com/Mujtaba7734/GenAI-PA1) | Private |
+| Generative AI, PA2 Part A: transformers | [GENAI-PA2-Part_A-Transformers](https://github.com/Mujtaba7734/GENAI-PA2-Part_A-Transformers) | Private |
+| Generative AI, PA2 Part B: LoRA | [PA2-Part-B](https://github.com/Mujtaba7734/PA2-Part-B) | Private |
+| Generative AI, PA3: NanoGPT | [PA3-NanoGPT_GenAI](https://github.com/Mujtaba7734/PA3-NanoGPT_GenAI) | Private |
+| CS 382: Network-Centric Computing | [Netcen](https://github.com/Mujtaba7734/Netcen) | Private |
+| Operating Systems | [pa1-release](https://github.com/Mujtaba7734/pa1-release) | Private |
+
+Links marked private show a 404 page unless you have been given access.
+
 ## Running the code
 
 The C and C++ work builds with GCC on Linux or WSL. Each course folder has its own commands. The notebooks need Python 3 with Jupyter, NumPy, pandas, Matplotlib, seaborn and scikit-learn; the neural network also needs PyTorch.
