@@ -1,0 +1,347 @@
+% chktex-file 8
+% chktex-file 18
+% chktex-file 44
+% chktex-file 40
+% chktex-file 11
+% chktex-file 36
+% chktex-file 49
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{array} 
+
+
+\setlength{\headheight}{15pt}
+\geometry{a4paper, margin=1in}
+\pagestyle{fancy}
+\fancyhf{}
+% ==========================================================
+% FILL IN YOUR DETAILS HERE
+% ==========================================================
+\lhead{CS310 - Algorithms}
+\rhead{Spring 2026}
+\lfoot{Homework 5}
+\rfoot{Muhammad Mujtaba - 28100480} 
+\cfoot{\thepage}
+
+\title{\textbf{Homework 5}}
+\author{Muhammad Mujtaba - 28100480} 
+\date{Deadline: April 06, 2026}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{Question 1: Longest Palindromic Subsequence}
+
+Let $S=\text{BANANAS}$ (indexed 1 to 7).
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{State definition and base cases}
+
+    Define \[LPS(i,j)=\text{length of the longest palindromic subsequence in } S[i..j]. \]
+
+    Base cases: \[ LPS(i,i)=1 \qquad \text{for all } 1 \le i \le 7 \]
+    because any single character is a palindrome of length $1$, and \[ LPS(i,j)=0 \qquad \text{whenever } i>j \] for the empty substring.
+
+    \item \textbf{Recurrence}
+
+    There are two cases.
+
+    If $s_i=s_j$, then we can use both end characters: \[ LPS(i,j)=2+LPS(i+1,j-1). \]
+    If $s_i\ne s_j$, then at least one of the two ends is excluded: \[ LPS(i,j)=\max\{LPS(i+1,j),\;LPS(i,j-1)\}. \]
+
+    So the full recurrence is
+    \[LPS(i,j)=
+        \begin{cases}
+            0, & i>j,\\
+            1, & i=j,\\
+            2+LPS(i+1,j-1), & s_i=s_j,\\
+            \max\{LPS(i+1,j),LPS(i,j-1)\}, & s_i\ne s_j.
+        \end{cases}
+    \]
+
+    \item \textbf{DP fill order and computation of $LPS(1,7)$}
+
+    We fill the table by increasing substring length.
+
+    \textbf{Length $1$:} \[ LPS(1,1)=LPS(2,2)=\cdots=LPS(7,7)=1. \]
+
+    \textbf{Length $2$:} \[ LPS(1,2)=1,\; LPS(2,3)=1,\; LPS(3,4)=1,\;LPS(4,5)=1,\; LPS(5,6)=1,\; LPS(6,7)=1. \]
+
+    \textbf{Length $3$:} \[ LPS(1,3)=1,\quad LPS(2,4)=3,\quad LPS(3,5)=3,\quad LPS(4,6)=3,\quad LPS(5,7)=1. \]
+
+    \textbf{Length $4$:} \[ LPS(1,4)=3,\quad LPS(2,5)=3,\quad LPS(3,6)=3,\quad LPS(4,7)=3. \]
+
+    \textbf{Length $5$:} \[ LPS(1,5)=3,\quad LPS(2,6)=5,\quad LPS(3,7)=3. \]
+
+    \textbf{Length $6$:} \[ LPS(1,6)=5,\quad LPS(2,7)=5. \]
+
+    \textbf{Length $7$:} \[ LPS(1,7)=\max\{LPS(2,7),LPS(1,6)\}=\max\{5,5\}=5. \]
+
+    The upper-triangular DP table is:
+    \[
+        \begin{array}{c|ccccccc}
+            & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\hline
+            1 & 1 & 1 & 1 & 3 & 3 & 5 & 5 \\
+            2 &   & 1 & 1 & 3 & 3 & 5 & 5 \\
+            3 &   &   & 1 & 1 & 3 & 3 & 3 \\
+            4 &   &   &   & 1 & 1 & 3 & 3 \\
+            5 &   &   &   &   & 1 & 1 & 1 \\
+            6 &   &   &   &   &   & 1 & 1 \\
+            7 &   &   &   &   &   &   & 1
+        \end{array}
+    \]
+
+    \item \textbf{Final LPS length} \[\boxed{LPS(1,7)=5} \]
+
+    One longest palindromic subsequence is \texttt{ANANA}.
+
+    \item \textbf{Time and space complexity}
+
+    There are $O(n^2)$ states $(i,j)$, and each state is computed in $O(1)$ time.
+    Therefore, \[ \text{Time} = O(n^2), \qquad \text{Space} = O(n^2). \]
+\end{enumerate}
+
+\newpage
+
+\section*{Question 2: Partition into Exactly $k$ Contiguous Segments}
+
+Given \[ A=[3,1,4,1,5,9], \qquad n=6, \qquad k=3. \]
+
+Let the prefix sums be \[ P[i]=\sum_{r=1}^{i} A[r]. \]
+Thus, \[ P[0]=0,\; P[1]=3,\; P[2]=4,\; P[3]=8,\; P[4]=9,\; P[5]=14,\; P[6]=23. \]
+For any segment $A[t..i]$,
+\[ \text{cost}(t,i)=\left(\sum_{r=t}^{i} A[r]\right)^2=(P[i]-P[t-1])^2.\]
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{DP state}
+    Define \[ DP[i][j]=\text{minimum cost to partition } A[1..i] \text{ into exactly } j \text{ nonempty contiguous segments}. \]
+
+    \item \textbf{Base cases}
+
+    For exactly one segment, the whole prefix must stay together: \[ DP[i][1]=(P[i])^2.\]
+    Also, \[ DP[0][0]=0, \]
+    and impossible states are set to infinity:
+    \[ DP[i][0]=\infty \text{ for } i>0, \qquad DP[i][j]=\infty \text{ for } j>i. \]
+
+    \item \textbf{Recurrence}
+
+    Suppose the last segment starts at position $t$. Then the first $t-1$ elements must be partitioned into $j-1$ segments, and the last segment is $A[t..i]$.
+    Hence, \[ DP[i][j]=\min_{t=j}^{i}\Bigl(DP[t-1][j-1]+(P[i]-P[t-1])^2\Bigr). \]
+
+    \item \textbf{Compute $DP[6][3]$}
+    First compute the column $j=1$:
+    \[
+        \begin{aligned}
+        DP[1][1]&=3^2=9,\\
+        DP[2][1]&=4^2=16,\\
+        DP[3][1]&=8^2=64,\\
+        DP[4][1]&=9^2=81,\\
+        DP[5][1]&=14^2=196,\\
+        DP[6][1]&=23^2=529.
+        \end{aligned}
+    \]
+
+    Now compute $j=2$:
+    \[ DP[2][2]=DP[1][1]+(P[2]-P[1])^2=9+1^2=10. \]
+
+    \[
+    \begin{aligned}
+        DP[3][2]&=\min\{DP[1][1]+(P[3]-P[1])^2,\;DP[2][1]+(P[3]-P[2])^2\}\\ 
+        &=\min\{9+5^2,\;16+4^2\}=\min\{34,32\}=32.
+    \end{aligned}
+    \]
+
+    \[
+    \begin{aligned} 
+        DP[4][2]&=\min\{9+6^2,\;16+5^2,\;64+1^2\}\\ 
+        &=\min\{45,41,65\}=41.
+    \end{aligned}
+    \]
+
+    \[
+    \begin{aligned}
+            DP[5][2]&=\min\{9+11^2,\;16+10^2,\;64+6^2,\;81+5^2\}\\
+            &=\min\{130,116,100,106\}=100.
+    \end{aligned}
+    \]
+
+    \[
+    \begin{aligned}
+            DP[6][2]&=\min\{9+20^2,\;16+19^2,\;64+15^2,\;81+14^2,\;196+9^2\}\\
+                    &=\min\{409,377,289,277,277\}=277.
+    \end{aligned}
+    \]
+
+    Now compute $j=3$: \[ DP[3][3]=DP[2][2]+(P[3]-P[2])^2=10+4^2=26. \]
+
+    \[ 
+    \begin{aligned}
+        DP[4][3]&=\min\{DP[2][2]+(P[4]-P[2])^2,\;DP[3][2]+(P[4]-P[3])^2\}\\
+            &=\min\{10+5^2,\;32+1^2\}=\min\{35,33\}=33.
+    \end{aligned}
+    \]
+
+    \[
+    \begin{aligned}
+            DP[5][3]&=\min\{10+10^2,\;32+6^2,\;41+5^2\}\\
+            &=\min\{110,68,66\}=66.
+    \end{aligned}
+    \]
+
+    \[
+    \begin{aligned}
+            DP[6][3]&=\min\{10+19^2,\;32+15^2,\;41+14^2,\;100+9^2\}\\
+            &=\min\{371,257,237,181\}=181.
+    \end{aligned}
+    \]
+
+    So the DP table values for $j\in\{1,2,3\}$ are:
+
+    \[
+    \begin{array}{c|ccc}
+    i & DP[i][1] & DP[i][2] & DP[i][3] \\\hline
+    1 & 9   & \infty & \infty \\
+    2 & 16  & 10      & \infty \\
+    3 & 64  & 32      & 26 \\
+    4 & 81  & 41      & 33 \\
+    5 & 196 & 100     & 66 \\
+    6 & 529 & 277     & 181
+    \end{array}
+    \]
+
+    Therefore, \[ \boxed{DP[6][3]=181}. \]
+
+    One optimal partition is \[ [3,1,4]\;|\;[1,5]\;|\;[9], \]
+    whose total cost is \[ 8^2+6^2+9^2=64+36+81=181. \]
+
+    \item \textbf{Time complexity and effect of prefix sums}
+
+    The straightforward bottom-up DP considers each state $(i,j)$ and tries all possible last boundaries $t$.
+    Thus, \[ \text{Time} = O(kn^2). \]
+
+    The DP table itself uses \[ \text{Space} = O(kn). \]
+
+    Without prefix sums, computing $\text{cost}(t,i)$ directly would take $O(n)$ per transition, making the total time worse.
+    With prefix sums, \[ \text{cost}(t,i)=(P[i]-P[t-1])^2 \]
+    is computed in $O(1)$ time per transition.
+\end{enumerate}
+
+\newpage
+
+\section*{Question 3: Interleaving Strings}
+
+Given
+\[ s_1=\texttt{aabcc}, \qquad s_2=\texttt{dbbca}, \qquad s_3=\texttt{aadbbcbcac}. \]
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{State definition and base cases}
+
+    Define \[ Inter[i][j]=\text{true iff } s_3[1..i+j] \text{ is an interleaving of } s_1[1..i] \text{ and } s_2[1..j]. \]
+
+    Base cases:
+    \[ Inter[0][0]=\text{true}. \]
+
+    If only $s_1$ is used, then \[ Inter[i][0]=Inter[i-1][0] \land (s_1[i]=s_3[i]). \]
+
+    If only $s_2$ is used, then \[ Inter[0][j]=Inter[0][j-1] \land (s_2[j]=s_3[j]). \]
+
+    \item \textbf{Recurrence}
+
+    For $i>0$ and $j>0$, the last character of $s_3[1..i+j]$ must come from either $s_1[i]$ or $s_2[j]$.
+    Therefore,
+    \[ Inter[i][j]=\Bigl(Inter[i-1][j] \land (s_1[i]=s_3[i+j])\Bigr) \lor \Bigl(Inter[i][j-1] \land (s_2[j]=s_3[i+j])\Bigr). \]
+
+    \item \textbf{DP table to determine $Inter[5][5]$}
+
+    Filling the table gives:
+    \[
+        \begin{array}{c|cccccc}
+            & \varepsilon & d & b & b & c & a \\\hline
+            \varepsilon & T & F & F & F & F & F \\
+            a           & T & F & F & F & F & F \\
+            a           & T & T & T & T & T & F \\
+            b           & F & T & T & F & T & F \\
+            c           & F & F & T & T & T & T \\
+            c           & F & F & F & T & F & T
+        \end{array}
+    \]
+
+    Here the rows correspond to prefixes of $s_1$ and the columns correspond to prefixes of $s_2$.
+    The bottom-right entry is \[ Inter[5][5]=T. \]
+
+    Since \[ \boxed{Inter[5][5]=\text{true}}, \]
+    
+    \item the string $s_3$ \textbf{can} be formed as an interleaving of $s_1$ and $s_2$.
+
+    \item \textbf{Time and space complexity}
+
+    The table has $(|s_1|+1)(|s_2|+1)$ states, and each state is computed in $O(1)$ time.
+    Hence, \[ \text{Time} = O(|s_1||s_2|), \qquad \text{Space} = O(|s_1||s_2|). \]
+\end{enumerate}
+
+\newpage
+
+\section*{Question 4: Minimum Path Sum in a Grid}
+
+The grid is
+\[
+    \begin{array}{ccccc}
+    1 & 3 & 1 & 5 & 1 \\
+    2 & 2 & 4 & 1 & 5 \\
+    5 & 0 & 2 & 3 & 0 \\
+    6 & 1 & 1 & 2 & 1
+    \end{array}
+\]
+
+We may only move right or down.
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{State definition and base cases}
+
+    Define \[ DP[i][j]=\text{minimum path sum from } (1,1) \text{ to } (i,j), \]
+    including the cost of cell $(i,j)$.
+
+    Base cases:
+    \[ DP[1][1]=1. \]
+    First row: \[ DP[1][j]=DP[1][j-1]+\text{grid}[1][j] \qquad (j\ge 2) \] since we can only move right.
+    First column: \[ DP[i][1]=DP[i-1][1]+\text{grid}[i][1] \qquad (i\ge 2) \] since we can only move down.
+
+    \item \textbf{Recurrence}
+
+    For $i>1$ and $j>1$, we can come either from above or from the left, so
+    \[ DP[i][j]=\text{grid}[i][j]+\min\{DP[i-1][j],\;DP[i][j-1]\}. \]
+
+    \item \textbf{Complete DP table}
+
+    Filling the table row by row gives:
+    \[
+        \begin{array}{ccccc}
+            1 & 4 & 5 & 10 & 11 \\
+            3 & 5 & 9 & 10 & 15 \\
+            8 & 5 & 7 & 10 & 10 \\
+            14 & 6 & 7 & 9 & 10
+        \end{array}
+    \]
+
+    \item \textbf{Minimum path sum to reach $(4,5)$}
+    The answer is the bottom-right entry: \[ \boxed{DP[4][5]=10}. \]
+
+    \item \textbf{Complexity and path reconstruction}
+
+    The grid has $4\times 5=20$ cells, and each cell is computed once in $O(1)$ time. In general, for an $r\times c$ grid, \[ \text{Time} = O(rc), \qquad \text{Space} = O(rc). \]
+
+    To reconstruct one optimal path, store for each cell whether the minimum came from the top or from the left, then backtrack from $(4,5)$ to $(1,1)$.
+
+    One optimal path is \[ (1,1) \to (2,1) \to (2,2) \to (3,2) \to (4,2) \to (4,3) \to (4,4) \to (4,5), \] whose cost is \[ 1+2+2+0+1+1+2+1=10. \]
+\end{enumerate}
+
+\end{document}
+

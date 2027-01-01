@@ -1,0 +1,32 @@
+# Build output
+*.exe
+*.o
+*.obj
+*.a
+*.dll
+*.d
+*.out
+*.dSYM/
+bin/
+*_exe
+test_runner
+
+# LaTeX
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex*
+
+# Python and notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.pth
+data/
+
+# Editors and OS
+.vscode/
+.DS_Store
+__MACOSX/
+tempCodeRunnerFile.*

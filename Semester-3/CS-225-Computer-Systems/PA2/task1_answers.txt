@@ -1,0 +1,126 @@
+Enter your Roll Number: "28100480" (format: 2XXXXXXX)
+
+
+
+
+
+$$ Task 1 - Part a $$
+
+ 
+(i)
+What is the value stored in the register %rsi at the start of this function Q1?
+Answer: "343"
+
+
+(ii)
+There are multiple ways to carry out this instruction in the function Q2, depending on the compiler, the flags used to compile, the computer architecture and so on. Check the assembly code and write down which instruction your compiler is using.
+Just write down the instruction name e.g. mulq
+Answer: "imul"
+
+
+(iii)
+Which register will store the result of the operation in the function Q3?
+Answer: "%eax"
+
+
+(iv)
+Write down the instruction for the first expression in the function Q4_5
+You just need to change the value and register:
+Answer:
+"lea 0xE(%rdi,%rdi,2),%eax"
+
+
+(v)
+Write down the instruction for the second expression in the function Q4_5
+You just need to change the value and register:
+Answer:
+"lea 0xA(%rax,%rax,8),%eax"
+
+
+(vi)
+What is the value of the flags just before the jump instruction is executed in the assembly code of the function q6? Write your answer as [ PF IF ]
+Write your flags in the order: PF SF ZF IF
+Answer: "[PF SF IF]"
+
+
+(vii)
+In the function Q7, find the address where the string currentDirectory is stored, and the register that holds the string currentDirectory just before the printf statement is called.
+Hint: Use gdb to get to the point where the char pointer is set, then use <print currentDirectory> to get the required address. You can confirm what is stored in this address by typing <x/s 0x123456>
+Answer: "0x5555555596B0, %rdi"
+
+
+
+
+
+$$ Task 1 - Part b $$
+
+
+(i)
+What do %rdi contain at the start of the function getSalary() (give your answer in decimal)?
+Answer: "2"
+
+
+(ii)
+What do %rdx contain at the start of the function getSalary()? (give your answer in hex. Do not write any leading 0s)
+Answer: "0x96"
+
+
+(iii)
+After which line of the C file will the Zero Flag be set for the first time (give the line of the that condition)?
+Answer: "31"
+
+
+(iv)
+What do %rsi contain at the start of the function addBonus() (give your answer in decimal)?
+Answer: "50"
+
+
+(v)
+What is the value of %rax at line 6 of the file (in decimal)?
+Answer: "1050"
+
+
+(vi)
+What is the value of %rax after line 60 of the C file? (give your answer in hex in the form: 0x123456. Do not write any leading 0s)
+Answer: "0x384"
+
+
+(vii)
+When bonus is assigned a non-zero value, is the Sign flag set (yes/no) (small caps only)?
+Answer: "yes"
+
+
+
+
+
+$$ Task 1 - Part c $$
+
+ 
+(i)
+What is the memory address of the largest term of the input array (write in terms of *register* + offset * sizeof(int) e.g. %rax+8*2)? 
+Answer: "%rsp+1*4"
+
+
+(ii)
+What is the value of the digit variable, when loop = 1 and counter = 2?
+Answer: "10"
+
+
+(iii)
+What is the value of the digit variable, when loop = 3 and counter = 4?
+Answer: "16"
+
+
+(iv)
+What is the value of the digit variable, when loop = 5 and counter = 6?
+Answer: "28"
+
+
+(v)
+What is the final value of the counter variable?
+Answer: "8"
+
+
+(vi)
+Is the zero flag set right after the outer-most loop breaks (yes/no) (small caps only)?
+Answer: "no"
