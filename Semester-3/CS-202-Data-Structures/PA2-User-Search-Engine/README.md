@@ -21,3 +21,5 @@ This opens the course test menu; enter the number of a suite.
 | Category tree | 265 / 295 (some tests fail) |
 
 The AVL suite ends with a timing test of up to 50,000 inserts. The whole suite took about 7.5 minutes under WSL.
+
+The original repository for this assignment is [DS-PA-2](https://github.com/Mujtaba7734/DS-PA-2).
